@@ -1,0 +1,395 @@
+
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Elida, My Home</title>
+  <meta name="description" content="A love page dedicated to Elida." />
+
+  <style>
+    :root{
+      --bg0:#070713;
+      --bg1:#0b0b18;
+
+      --text: rgba(255,255,255,.94);
+      --muted: rgba(255,255,255,.74);
+
+      --glass: rgba(255,255,255,.085);
+      --line: rgba(255,255,255,.16);
+
+      --a1:#ff4aa6; /* pink */
+      --a2:#7c5cff; /* violet */
+      --a3:#2dd4ff; /* cyan */
+      --a4:#ffd36a; /* warm gold */
+
+      --radius: 22px;
+      --shadow: 0 18px 70px rgba(0,0,0,.55);
+    }
+
+    *{box-sizing:border-box}
+    html,body{height:100%}
+    body{
+      margin:0;
+      font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial;
+      color: var(--text);
+      background:
+        radial-gradient(900px 520px at 10% 8%, rgba(255,74,166,.22), transparent 60%),
+        radial-gradient(900px 520px at 95% 15%, rgba(124,92,255,.20), transparent 60%),
+        radial-gradient(800px 500px at 70% 85%, rgba(45,212,255,.14), transparent 62%),
+        radial-gradient(700px 420px at 18% 92%, rgba(255,211,106,.12), transparent 62%),
+        linear-gradient(180deg, var(--bg0), var(--bg1));
+      overflow-x:hidden;
+    }
+
+    .wrap{
+      max-width: 740px;
+      margin: 0 auto;
+      padding: 18px 14px 58px;
+    }
+
+    /* Top pill */
+    .top{
+      margin-top: 10px;
+      padding: 12px 14px;
+      border-radius: 999px;
+      display:flex;
+      justify-content:space-between;
+      align-items:center;
+      gap:12px;
+      background: rgba(255,255,255,.06);
+      border: 1px solid rgba(255,255,255,.12);
+      backdrop-filter: blur(12px);
+    }
+    .brand{
+      display:flex; align-items:center; gap:10px;
+      font-weight: 750;
+      letter-spacing: .2px;
+    }
+    .logo{
+      width: 36px; height: 36px; border-radius: 999px;
+      display:grid; place-items:center;
+      background: linear-gradient(135deg, var(--a1), var(--a2), var(--a3));
+      box-shadow: 0 14px 40px rgba(255,74,166,.18);
+    }
+    .mini{
+      font-size: 12px;
+      color: var(--muted);
+      line-height: 1.35;
+      text-align:right;
+      white-space:nowrap;
+    }
+
+    header{
+      padding: 22px 2px 14px;
+      display:flex;
+      flex-direction:column;
+      gap: 10px;
+    }
+    .kicker{
+      letter-spacing:.22em;
+      text-transform:uppercase;
+      font-size:.74rem;
+      color: var(--muted);
+    }
+    h1{
+      margin:0;
+      font-size: clamp(2.05rem, 7.5vw, 2.75rem);
+      line-height: 1.03;
+      letter-spacing: -0.5px;
+    }
+    .sub{
+      margin:0;
+      color: var(--muted);
+      font-size: 1.04rem;
+      line-height: 1.65;
+    }
+
+    .stack{
+      display:flex;
+      flex-direction:column;
+      gap: 14px;
+      margin-top: 10px;
+    }
+
+    .card{
+      border-radius: var(--radius);
+      background: linear-gradient(180deg, rgba(255,255,255,.10), rgba(255,255,255,.05));
+      border: 1px solid rgba(255,255,255,.14);
+      box-shadow: var(--shadow);
+      overflow:hidden;
+      position:relative;
+    }
+    .card::before{
+      content:"";
+      position:absolute; inset:0;
+      pointer-events:none;
+      background: linear-gradient(135deg,
+        rgba(255,74,166,.20),
+        rgba(124,92,255,.14),
+        rgba(45,212,255,.10),
+        rgba(255,211,106,.10)
+      );
+      opacity:.22;
+    }
+    .card > *{position:relative}
+
+    /* Photo */
+    .photo{
+      padding: 12px;
+    }
+    .badge{
+      position:absolute;
+      top: 16px; left: 16px;
+      padding: 9px 12px;
+      border-radius: 999px;
+      background: rgba(10,10,20,.55);
+      border: 1px solid rgba(255,255,255,.16);
+      backdrop-filter: blur(12px);
+      font-size: .86rem;
+      display:flex; align-items:center; gap:8px;
+      z-index:2;
+    }
+    .badge-dot{
+      width:10px; height:10px; border-radius:999px;
+      background: linear-gradient(135deg, var(--a1), var(--a4));
+      box-shadow: 0 0 18px rgba(255,74,166,.45);
+    }
+    .frame{
+      border-radius: calc(var(--radius) - 6px);
+      padding: 2px;
+      background: linear-gradient(135deg, rgba(255,74,166,.95), rgba(124,92,255,.85), rgba(45,212,255,.75));
+      box-shadow: 0 18px 55px rgba(124,92,255,.16);
+    }
+    .photo img{
+      width:100%;
+      height:auto;
+      display:block;
+      border-radius: calc(var(--radius) - 8px);
+      border: 1px solid rgba(255,255,255,.10);
+      background: rgba(255,255,255,.04);
+    }
+
+    /* Tap to reveal card */
+    .reveal{
+      padding: 16px 16px 18px;
+    }
+    .reveal button{
+      width:100%;
+      text-align:left;
+      border:none;
+      background: transparent;
+      color: inherit;
+      padding: 0;
+      cursor:pointer;
+    }
+    .reveal-top{
+      display:flex;
+      justify-content:space-between;
+      align-items:center;
+      gap:12px;
+    }
+    .reveal h2{
+      margin:0;
+      font-size: 1.12rem;
+      letter-spacing:.02em;
+    }
+    .hint{
+      display:inline-flex;
+      align-items:center;
+      gap:8px;
+      padding: 8px 10px;
+      border-radius: 999px;
+      border: 1px solid rgba(255,255,255,.14);
+      background: rgba(255,255,255,.06);
+      color: rgba(255,255,255,.85);
+      font-size: .86rem;
+      white-space:nowrap;
+    }
+    .chev{
+      transition: transform .25s ease;
+      display:inline-block;
+      transform: translateY(-1px);
+    }
+
+    .teaser{
+      margin: 10px 0 0;
+      color: var(--muted);
+      font-size: 1.02rem;
+      line-height: 1.75;
+    }
+
+    .panel{
+      display:grid;
+      grid-template-rows: 0fr;
+      transition: grid-template-rows .35s ease;
+      margin-top: 10px;
+    }
+    .panel > div{
+      overflow:hidden;
+    }
+
+    .full p{
+      margin: 0 0 12px;
+      color: var(--muted);
+      font-size: 1.03rem;
+      line-height: 1.78;
+    }
+
+    .quote{
+      margin-top: 12px;
+      padding: 14px 14px;
+      border-radius: 16px;
+      background: rgba(255,255,255,.06);
+      border: 1px solid rgba(255,255,255,.14);
+      line-height: 1.7;
+      font-size: 1.02rem;
+      color: rgba(255,255,255,.88);
+    }
+    .heart{
+      width:10px; height:10px; border-radius:999px;
+      background: linear-gradient(135deg, var(--a1), var(--a4));
+      box-shadow: 0 0 18px rgba(255,74,166,.45);
+      display:inline-block;
+      margin-right:8px;
+      transform: translateY(-1px);
+    }
+
+    .final-line{
+      margin-top: 14px;
+      padding: 14px 14px;
+      border-radius: 18px;
+      text-align:center;
+      font-weight: 800;
+      letter-spacing: .2px;
+      font-size: 1.07rem;
+      color: rgba(10,10,18,.92);
+      background: linear-gradient(135deg, rgba(255,74,166,1), rgba(124,92,255,.95), rgba(45,212,255,.9));
+      box-shadow: 0 18px 55px rgba(255,74,166,.14);
+    }
+
+    .sig{
+      display:flex;
+      justify-content:space-between;
+      align-items:center;
+      gap:10px;
+      margin-top: 14px;
+      padding-top: 14px;
+      border-top: 1px solid rgba(255,255,255,.12);
+      color: rgba(255,255,255,.78);
+      font-size: .98rem;
+    }
+
+    /* Open state */
+    .open .panel{grid-template-rows: 1fr;}
+    .open .chev{transform: rotate(180deg);}
+    .divider{
+      margin-top:12px;
+      height:1px;
+      background: rgba(255,255,255,.10);
+    }
+
+    footer{
+      margin-top: 18px;
+      text-align:center;
+      color: rgba(255,255,255,.58);
+      font-size: .9rem;
+    }
+  </style>
+</head>
+
+<body>
+  <div class="wrap">
+    <div class="top">
+      <div class="brand">
+        <div class="logo">❤️</div>
+        <div>For Elida</div>
+      </div>
+      <div class="mini">A love page from Ivan</div>
+    </div>
+
+    <header>
+      <div class="kicker">A love page</div>
+      <h1>Elida, my favorite place to be.</h1>
+      <p class="sub">
+        Not a big website—just something real. A reminder that love isn’t perfect moments;
+        it’s choosing the same person, again and again.
+      </p>
+    </header>
+
+    <section class="stack">
+      <!-- PHOTO -->
+      <div class="card photo">
+        <div class="badge"><span class="badge-dot"></span>For Elida</div>
+        <div class="frame">
+          <img src="elida.jpg" alt="Elida" />
+        </div>
+      </div>
+
+      <!-- TAP TO REVEAL -->
+      <div class="card reveal" id="revealCard">
+        <button id="revealBtn" aria-expanded="false">
+          <div class="reveal-top">
+            <h2>Tap to reveal my letter</h2>
+            <div class="hint">Tap <span class="chev">⌄</span></div>
+          </div>
+
+          <p class="teaser">
+            I don’t say this lightly—my happiest life is the one where I’m with you.
+            Tap once and I’ll tell you why.
+          </p>
+        </button>
+
+        <div class="panel" id="panel">
+          <div class="full">
+            <div class="divider"></div>
+
+            <p style="margin-top:12px;">
+              I’ve learned that happiness isn’t a place you find—it’s a person you come home to.
+              And for me, that person is you, Elida. Life can change, plans can shift, and the world
+              can get loud, but the only future that feels right is the one where I’m still choosing you.
+            </p>
+
+            <p>
+              I don’t want “almost” love or a life that looks good from the outside. I want the kind of love
+              that’s honest, steady, and real—the kind we’ve built through every hard moment and every lesson.
+              You’re my peace, my motivation, and the part of my life that makes everything else make sense.
+            </p>
+
+            <div class="quote">
+              <span class="heart"></span>
+              If I’m happy, it’s because you’re in it.<br/>
+              If I’m home, it’s because it’s with you.
+            </div>
+
+            <div class="final-line">Will you stay forever with me?</div>
+
+            <div class="sig">
+              <div>— Ivan</div>
+              <div id="today"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <footer>Made with love.</footer>
+  </div>
+
+  <script>
+    // date
+    const d = new Date();
+    document.getElementById("today").textContent =
+      d.toLocaleDateString(undefined, { year: "numeric", month: "long", day: "numeric" });
+
+    // tap to reveal
+    const card = document.getElementById("revealCard");
+    const btn  = document.getElementById("revealBtn");
+
+    btn.addEventListener("click", () => {
+      const isOpen = card.classList.toggle("open");
+      btn.setAttribute("aria-expanded", String(isOpen));
+    });
+  </script>
+</body>
+</html>
